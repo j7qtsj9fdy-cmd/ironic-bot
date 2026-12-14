@@ -132,7 +132,6 @@ def main():
     app = Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("prediction", prediction))
-    app.add_handler(CommandHandler("передбачення", prediction))
     app.add_handler(CommandHandler("p", prediction))
     print("Бот запущений...")
     app.run_polling()
