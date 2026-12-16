@@ -129,17 +129,16 @@ async def prediction(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"🔮 {text}")
 
 async def inline_query(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    results = []
-    for _ in range(5):
-        text = random.choice(PREDICTIONS)
-        results.append(
-            InlineQueryResultArticle(
-                id=str(uuid4()),
-                title="Іронічне передбачення",
-                description=text[:80] + "..." if len(text) > 80 else text,
-                input_message_content=InputTextMessageContent(f"🔮 {text}")
-            )
+    print("INLINE QUERY RECEIVED:", update.inline_query.query)  # це з’явиться в логах
+    results = [
+        InlineQueryResultArticle(
+            id=str(uuid4()),
+            title="Тест inline",
+            description="Якщо бачиш це — все працює",
+            input_message_content=InputTextMessageContent("🔮 Inline працює!")
         )
+    ]
+    await update.inline_query.answer(results, cache_time=0)
     await update.inline_query.answer(results, cache_time=1)
 
 def main():
